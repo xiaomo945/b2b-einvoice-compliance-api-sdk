@@ -1,5 +1,7 @@
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-xiaomo945-b2b-einvoice-compliance-api-sdk-78cfb80a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-xiaomo945-b2b-einvoice-compliance-api-sdk-78cfb80a)
+
 Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
 
 - **Live Base URL**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev`
