@@ -1,5 +1,11 @@
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
+<!-- TOP_CHECKOUT_BAR_V1 -->
+> **Try Live in 3 Seconds (Zero Login):** `curl -sS https://einvoice-api.tryouraitools.com/health` | [Developer Portal & OpenAPI 3.1](https://einvoice-api.tryouraitools.com/claim?utm_source=github&utm_medium=readme_top&utm_campaign=b2b-einvoice-compliance-api-sdk)
+> **1-Click Production Keys (Instant Creem Checkout):** [**$9 Starter Pass**](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL) | [**$49/mo Starter (10k req/mo)**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$499/yr Agency Pro (250k req/mo + All Vaults)**](https://www.creem.io/product/prod_2F40OK7wnPEyt60UpleMal)
+<!-- /TOP_CHECKOUT_BAR_V1 -->
+
+
 Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
 
 - **Live Base URL**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev`
