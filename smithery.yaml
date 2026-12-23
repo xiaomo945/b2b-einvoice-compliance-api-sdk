@@ -1,0 +1,15 @@
+# Smithery Remote Streamable-HTTP MCP Configuration
+# Server: b2b-einvoice-compliance-api (20 free daily sandbox calls without auth, or Creem Native License Key)
+runtime: "http"
+startCommand:
+  type: "http"
+  url: "https://b2b-einvoice-compliance-api.f76560453.workers.dev/mcp"
+  configSchema:
+    type: "object"
+    properties:
+      apiKey:
+        type: "string"
+        title: "Optional Creem License Key"
+        description: "Leave blank for 20 free daily sandbox calls, or paste your Starter ($49/mo), Growth ($149/mo), or Scale ($299/mo) Creem License Key."
+  headers:
+    Authorization: "Bearer {{config.apiKey}}"

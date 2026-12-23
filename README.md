@@ -1,0 +1,56 @@
+# B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
+
+Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
+
+- **Live Base URL**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev`
+- **OpenAPI 3.1 Spec**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev/openapi.json`
+- **RapidAPI Ready OpenAPI 3.0.3 Spec**: [`openapi-rapidapi.json`](./openapi-rapidapi.json)
+- **Streamable-HTTP MCP Endpoint**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev/mcp`
+- **Free Sandbox**: **20 calls/day per IP** with zero signup or API key required.
+
+## 3-Line Quickstart (Node.js)
+```js
+const res = await fetch('https://b2b-einvoice-compliance-api.f76560453.workers.dev/v1/validate/peppol-en16931', {
+  method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ invoiceXml: myUblXml }),
+});
+console.log(res.status, await res.json()); // 200 valid, or 422 with exact EN 16931 citations
+```
+See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node-quickstart.mjs), [`examples/python_quickstart.py`](./examples/python_quickstart.py), and [`examples/n8n-http-node.json`](./examples/n8n-http-node.json).
+
+## Connect as a Streamable-HTTP MCP Server (Cursor / Claude / Windsurf)
+```json
+{
+  "mcpServers": {
+    "b2b-einvoice-compliance": {
+      "url": "https://b2b-einvoice-compliance-api.f76560453.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_CREEM_LICENSE_KEY"
+      }
+    }
+  }
+}
+```
+*(Omit `headers` to test immediately with the Free 20 calls/day Sandbox.)*
+
+## Supported Endpoints & Tools
+| REST Endpoint | MCP Tool | Deterministic Rules Checked |
+|---|---|---|
+| `POST /v1/validate/peppol-en16931` | `peppol-en16931-validate` | UBL 2.1 / CII root, BT-1/BT-2/BT-5/BT-10/BT-24, ISO 13616 Mod-97 IBAN, BR-CO-15 tax math |
+| `POST /v1/validate/eu-cbam-xml` | `eu-cbam-xml-validate` | Reg (EU) 2026/1740 XML, EORI, deprecated markup tags, 8/10-digit CN/TARIC, precursors, 50t threshold |
+| `POST /v1/validate/nacha-ach` | `nacha-ach-validate` | 94-byte ASCII width, ABA Mod-10 routing checksums, blocking factor of 10, Type 9 control totals |
+| `POST /v1/validate/sec-gpc` | `sec-gpc-validate` | W3C `Sec-GPC: 1`, `/.well-known/gpc.json`, CCPA/CPRA tracking cookies and ad scripts |
+| `GET /v1/usage/summary` | n/a | Live monthly call receipt and remaining quota |
+
+## Direct Production Pricing (Save 25% vs Marketplace Fees)
+All production plans use a single **Creem Native License Key** in `Authorization: Bearer <KEY>` (monthly or annual recurring, cancel anytime):
+- **Starter** (10,000 req/mo): [**$49/mo**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$490/yr**](https://www.creem.io/product/prod_49ywFKDi6qNR4VvaUTR2BC)
+- **Growth** (50,000 req/mo): [**$149/mo**](https://www.creem.io/product/prod_7GgDyip2sgbDJyNP35v0IC) | [**$1,490/yr**](https://www.creem.io/product/prod_28VsUxVYtlvp6GPHqdhlh1)
+- **Scale** (250,000 req/mo): [**$299/mo**](https://www.creem.io/product/prod_4cZ7pAYpdhO8ObDwcl2tT0) | [**$2,990/yr**](https://www.creem.io/product/prod_36MgEuLeoVKk2zvk5K9Nk1)
+- **Agency Pro All-Access ($499/mo)**: automatically unlocks Scale (250,000 req/mo) across all hosted gateways.
+
+## RapidAPI Sandbox Import
+Import [`openapi-rapidapi.json`](./openapi-rapidapi.json) directly into RapidAPI Studio to test the Free Sandbox interactively, then switch to a direct Creem License Key in production to avoid 25% marketplace surcharges.
+
+## License
+MIT (see [LICENSE](./LICENSE)).

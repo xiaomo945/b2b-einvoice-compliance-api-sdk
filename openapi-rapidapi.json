@@ -1,0 +1,164 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "B2B E-Invoice & Compliance Validation API (Peppol EN 16931, EU CBAM, NACHA ACH, Sec-GPC)",
+    "version": "1.0.0",
+    "description": "Deterministic zero-PII compliance validation API for Peppol BIS 3.0 / XRechnung 3.0 EN 16931 XML, EU CBAM Regulation (EU) 2026/1740 XML, 94-byte fixed-width NACHA ACH files, and W3C Sec-GPC privacy headers. Free Sandbox includes 20 calls/day without signup. For high-volume production plans (10k to 250k req/mo) with 25% lower cost than marketplace fees, get a direct Creem License Key at https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2."
+  },
+  "servers": [
+    {
+      "url": "https://b2b-einvoice-compliance-api.f76560453.workers.dev",
+      "description": "Global Cloudflare Edge Production Gateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "CreemLicenseBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Optional for Free Sandbox (20 calls/day/IP). Required for Starter/Growth/Scale production quotas."
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service health and endpoint discovery",
+        "responses": {
+          "200": { "description": "Service status JSON" }
+        }
+      }
+    },
+    "/v1/validate/peppol-en16931": {
+      "post": {
+        "operationId": "validatePeppolEn16931",
+        "summary": "Validate Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0 XML",
+        "description": "Checks UBL 2.1 / CII root syntax, BT-1/BT-2/BT-5/BT-10/BT-24 fields, ISO 13616 Mod-97 IBAN checksum, and BR-CO-15 tax math. Returns 200 on pass or 422 with exact citation codes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["invoiceXml"],
+                "properties": {
+                  "invoiceXml": {
+                    "type": "string",
+                    "example": "<Invoice><cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID><cbc:ID>INV-2026-001</cbc:ID><cbc:IssueDate>2026-12-23</cbc:IssueDate><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode><cbc:BuyerReference>991-12345-67</cbc:BuyerReference><cac:PayeeFinancialAccount><cbc:ID>DE89370400440532013000</cbc:ID></cac:PayeeFinancialAccount><cac:LegalMonetaryTotal><cbc:TaxExclusiveAmount>100.00</cbc:TaxExclusiveAmount><cbc:TaxAmount>19.00</cbc:TaxAmount><cbc:TaxInclusiveAmount>119.00</cbc:TaxInclusiveAmount></cac:LegalMonetaryTotal></Invoice>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Invoice passed EN 16931 checks" },
+          "422": { "description": "Deterministic validation findings with EN 16931 citations" },
+          "429": { "description": "Quota exceeded with direct Creem upgrade link" }
+        }
+      }
+    },
+    "/v1/validate/eu-cbam-xml": {
+      "post": {
+        "operationId": "validateEuCbamXml",
+        "summary": "Validate EU CBAM Definitive Registry XML (Reg 2026/1740)",
+        "description": "Validates declarant EORI format, deprecated pre-markup tags, 8/10-digit CN/TARIC codes, precursor emissions requirements, and the 50-tonne Omnibus threshold.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reportingYear": { "type": "integer", "example": 2027 },
+                  "cbamXml": {
+                    "type": "string",
+                    "example": "<CBAMReport><DeclarantEORI>DE1234567890</DeclarantEORI><BaseSpecificEmbeddedEmissions>1.85</BaseSpecificEmbeddedEmissions></CBAMReport>"
+                  },
+                  "goodsItems": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "cnCode": { "type": "string", "example": "72081000" },
+                        "netMassTonnes": { "type": "number", "example": 60 },
+                        "hasPrecursors": { "type": "boolean", "example": false }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "CBAM payload passed validation" },
+          "422": { "description": "Deterministic Reg (EU) 2026/1740 findings" }
+        }
+      }
+    },
+    "/v1/validate/nacha-ach": {
+      "post": {
+        "operationId": "validateNachaAch",
+        "summary": "Validate 94-Byte Fixed-Width NACHA ACH File",
+        "description": "Verifies exact 94-character ASCII record width, ABA Mod-10 routing checksums, blocking factor of 10, and Type 9 file control totals with zero PII retention.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["achText"],
+                "properties": {
+                  "achText": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "NACHA ACH file passed structural and checksum validation" },
+          "422": { "description": "Line-level NACHA findings" }
+        }
+      }
+    },
+    "/v1/validate/sec-gpc": {
+      "post": {
+        "operationId": "validateSecGpc",
+        "summary": "Audit W3C Sec-GPC: 1 & /.well-known/gpc.json Privacy Compliance",
+        "description": "Probes a public HTTPS domain (or offline gpcJson/setCookie payload) under Sec-GPC: 1 and flags missing gpc.json or CCPA/CPRA ad tracking cookies.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": { "type": "string", "example": "https://example.com" },
+                  "gpcJson": { "type": "object", "example": { "gpc": true, "lastUpdate": "2026-12-23" } },
+                  "setCookie": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Sec-GPC audit passed" },
+          "422": { "description": "Missing gpc.json or ad tracking violation under Sec-GPC: 1" }
+        }
+      }
+    },
+    "/v1/usage/summary": {
+      "get": {
+        "operationId": "getUsageSummary",
+        "summary": "Check monthly quota usage for your Creem License Key",
+        "security": [{ "CreemLicenseBearer": [] }],
+        "responses": {
+          "200": { "description": "Monthly usage JSON receipt" },
+          "401": { "description": "Valid Bearer Creem License Key required" }
+        }
+      }
+    }
+  }
+}
