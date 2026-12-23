@@ -3,7 +3,21 @@
   "name": "io.github.xiaomo945/b2b-einvoice-compliance-api",
   "title": "B2B E-Invoice & Compliance Validation API (Peppol EN 16931, EU CBAM, NACHA ACH, Sec-GPC)",
   "description": "Deterministic REST + Streamable-HTTP MCP validation API for Peppol BIS 3.0 / XRechnung 3.0 EN 16931 XML, EU CBAM Regulation 2026/1740 XML, 94-byte NACHA ACH files, and W3C Sec-GPC privacy compliance. Free 20 calls/day sandbox without signup.",
-  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/xiaomo945/b2b-einvoice-compliance-api-sdk",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "b2b-einvoice-compliance-api-sdk",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

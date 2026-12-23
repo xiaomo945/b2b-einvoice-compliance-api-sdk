@@ -1,0 +1,50 @@
+name: 'B2B E-Invoice, CBAM & NACHA Compliance Validator'
+description: 'Validate Peppol EN 16931 / XRechnung 3.0 XML, EU CBAM XML (Reg 2026/1740), 94-byte NACHA ACH, and Sec-GPC compliance in CI.'
+author: 'Flying Hippo Tech'
+branding:
+  icon: 'file-text'
+  color: 'green'
+inputs:
+  validator:
+    description: 'Validator to run: peppol-en16931, eu-cbam-xml, nacha-ach, or sec-gpc'
+    required: true
+    default: 'peppol-en16931'
+  file-path:
+    description: 'Path to XML, ACH, or JSON fixture file to validate'
+    required: false
+    default: ''
+  target-url:
+    description: 'Public HTTPS URL to probe when validator is sec-gpc'
+    required: false
+    default: ''
+  fail-on-error:
+    description: 'Fail the workflow when validation returns 422 findings (true/false)'
+    required: false
+    default: 'true'
+  creem-license-key:
+    description: 'Optional Creem API/License Key (leave empty for free 20 calls/day sandbox)'
+    required: false
+    default: ''
+outputs:
+  valid:
+    description: 'Whether validation passed (true/false)'
+    value: ${{ steps.validate.outputs.valid }}
+  findings_count:
+    description: 'Number of compliance findings returned'
+    value: ${{ steps.validate.outputs.findings_count }}
+  http_status:
+    description: 'HTTP status code from validation gateway'
+    value: ${{ steps.validate.outputs.http_status }}
+runs:
+  using: 'composite'
+  steps:
+    - id: validate
+      name: Run B2B E-Invoice & Compliance Validation
+      shell: bash
+      env:
+        INPUT_VALIDATOR: ${{ inputs.validator }}
+        INPUT_FILE_PATH: ${{ inputs.file-path }}
+        INPUT_TARGET_URL: ${{ inputs.target-url }}
+        INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+        INPUT_CREEM_LICENSE_KEY: ${{ inputs.creem-license-key }}
+      run: node "${{ github.action_path }}/bin/action-run.mjs"

@@ -1,0 +1,40 @@
+{
+  "name": "b2b-einvoice-compliance-api-sdk",
+  "mcpName": "io.github.xiaomo945/b2b-einvoice-compliance-api",
+  "version": "1.1.0",
+  "description": "Zero-dependency CLI, GitHub Action, RapidAPI OpenAPI spec, and Streamable-HTTP MCP config for Peppol EN 16931 / XRechnung 3.0, EU CBAM XML, NACHA ACH, and Sec-GPC validation.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "einvoice-validate": "./bin/action-run.mjs"
+  },
+  "files": [
+    "action.yml",
+    "bin/",
+    "examples/",
+    "openapi-rapidapi.json",
+    "server.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/b2b-einvoice-compliance-api-sdk.git"
+  },
+  "homepage": "https://b2b-einvoice-compliance-api.f76560453.workers.dev",
+  "keywords": [
+    "peppol",
+    "en16931",
+    "xrechnung",
+    "cbam",
+    "nacha",
+    "ach",
+    "sec-gpc",
+    "mcp-server",
+    "github-action"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
