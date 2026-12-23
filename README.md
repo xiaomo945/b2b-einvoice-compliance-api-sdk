@@ -54,3 +54,8 @@ Import [`openapi-rapidapi.json`](./openapi-rapidapi.json) directly into RapidAPI
 
 ## License
 MIT (see [LICENSE](./LICENSE)).
+
+## Open Research Dataset (Study #07 - Dec 2026)
+- **2027 EU E-Invoice & Peppol Readiness Benchmark (n = 100 EU B2B, SaaS & E-Commerce Companies)**: 57.0% hold a verified OpenPeppol Directory record, yet 84.0% omit public EN 16931 / XRechnung / Factur-X / Peppol documentation (6.1x readiness gap between France 76.2% and Italy/Poland/Spain 12.5%).
+- **Open Dataset & Charts (Public Gist + Raw 100-Row CSV)**: https://gist.github.com/xiaomo945/4cb29c1eb3cea86652971b556674ecf1
+- **Canonical Study**: https://tryouraitools.com/research/eu-einvoice-peppol-readiness-study-2027/?utm_source=github&utm_medium=readme&utm_campaign=b2b-einvoice-compliance-api-sdk
