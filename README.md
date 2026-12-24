@@ -66,3 +66,7 @@ MIT (see [LICENSE](./LICENSE)).
 - **Open Dataset & Charts (Public Gist + Raw 100-Row CSV)**: https://gist.github.com/xiaomo945/4cb29c1eb3cea86652971b556674ecf1
 - **Canonical Study**: https://tryouraitools.com/research/eu-einvoice-peppol-readiness-study-2027/?utm_source=github&utm_medium=readme&utm_campaign=b2b-einvoice-compliance-api-sdk
 - **Study #10 (Germany § 14 UStG 2027-01-01 Audit, n = 20 DACH Companies)**: 16/20 missing OpenPeppol (incl. 4/4 German payment SaaS) and 20/20 zero public XRechnung disclosure -> [Open Sanitized CSV & Charts Gist](https://gist.github.com/xiaomo945/d9e704db78831a44c48ff64f8286ffb3) | [Canonical Report](https://tryouraitools.com/research/de-ustg-einvoice-xrechnung-audit-2027/?utm_source=github&utm_medium=readme&utm_campaign=b2b-einvoice-compliance-api-sdk)
+
+## Free Import-Ready n8n Workflow Blueprint (EXP-001)
+- **Free 12-Node Shopify Webhook -> EN 16931 / XRechnung 3.0 n8n JSON Blueprint (Public Gist)**: https://gist.github.com/xiaomo945/c142fb701cf01828996fc5e1ed103a1c
+- **Full 10-Blueprint Enterprise n8n Compliance & Ops Pack (DK16, $49 One-Time ZIP)**: [Instant Creem Checkout](https://www.creem.io/product/prod_47cytc2hCWUxMnOO0W0FTF) | [Instant ZIP Claim Portal](https://tryouraitools.com/kit/?product=dk16)
