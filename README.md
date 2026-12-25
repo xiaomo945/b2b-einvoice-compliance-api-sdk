@@ -1,5 +1,7 @@
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
+> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/).
+
 <!-- TOP_CHECKOUT_BAR_V1 -->
 > **Try Live in 3 Seconds (Zero Login):** `curl -sS https://einvoice-api.tryouraitools.com/health` | [Developer Portal & OpenAPI 3.1](https://einvoice-api.tryouraitools.com/claim?utm_source=github&utm_medium=readme_top&utm_campaign=b2b-einvoice-compliance-api-sdk)
 > **1-Click Production Keys (Instant Creem Checkout):** [**$9 Starter Pass**](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL) | [**$49/mo Starter (10k req/mo)**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$499/yr Agency Pro (250k req/mo + All Vaults)**](https://www.creem.io/product/prod_2F40OK7wnPEyt60UpleMal)
