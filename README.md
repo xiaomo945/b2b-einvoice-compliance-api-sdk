@@ -1,5 +1,7 @@
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
+> **Free Sample ($0+ PWYW) + $9 1-Click Starter Pack**: Grab the free [$0+ Freelance Billing & Scope Shield Notion OS (Gumroad)](https://9062378722276.gumroad.com/l/2027-freelance-billing-scope-shield-notion-os?utm_source=github_readme) or unlock the full [$9 Founder Quick-Start Compliance Starter Pack (Creem)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github_readme).
+
 > **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Run a zero-upload browser XML check at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
 
 > **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
