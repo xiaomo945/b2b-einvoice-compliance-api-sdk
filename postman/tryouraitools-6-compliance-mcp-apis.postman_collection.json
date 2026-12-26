@@ -1,0 +1,580 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-2027-4e11-9b01-tryouraitools01",
+    "name": "TryOurAITools 2027 Compliance & MCP Security APIs (6 Official Gateways)",
+    "description": "Runnable Postman Collection for all 6 stateless, zero-PII Cloudflare Workers REST & Streamable-HTTP MCP gateways: EU E-Invoice (XRechnung 3.0 / Peppol EN 16931 / CBAM), AI Slopsquat & OSV CVE Guard, Agent SecOps & Prompt Cache FinOps, US IFTA/OSHA/W-2, EU Trade Preflight (EUDR/Battery DPP), and SaaS Pricing Feed. Zero-upload browser tools & $9 Pro Pass: https://tryouraitools.com/kit/?utm_source=postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. EU E-Invoice Validator (XRechnung 3.0 / Peppol EN 16931 / CBAM / ACH)",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://einvoice-api.tryouraitools.com/health?utm_source=postman",
+              "host": [
+                "einvoice-api.tryouraitools.com"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET OpenAPI Specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://einvoice-api.tryouraitools.com/openapi.json",
+              "host": [
+                "einvoice-api.tryouraitools.com"
+              ],
+              "path": [
+                "openapi.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET MCP Discovery (/.well-known/mcp.json)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://einvoice-api.tryouraitools.com/.well-known/mcp.json",
+              "host": [
+                "einvoice-api.tryouraitools.com"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST MCP JSON-RPC (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": {
+              "raw": "https://einvoice-api.tryouraitools.com/mcp?utm_source=postman",
+              "host": [
+                "einvoice-api.tryouraitools.com"
+              ],
+              "path": [
+                "mcp"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. AI Slopsquat, OSV CVE & License Guard MCP",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://slopsquat-api.tryouraitools.com/health?utm_source=postman",
+              "host": [
+                "slopsquat-api.tryouraitools.com"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET OpenAPI Specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://slopsquat-api.tryouraitools.com/openapi.json",
+              "host": [
+                "slopsquat-api.tryouraitools.com"
+              ],
+              "path": [
+                "openapi.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET MCP Discovery (/.well-known/mcp.json)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://slopsquat-api.tryouraitools.com/.well-known/mcp.json",
+              "host": [
+                "slopsquat-api.tryouraitools.com"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST MCP JSON-RPC (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": {
+              "raw": "https://slopsquat-api.tryouraitools.com/mcp?utm_source=postman",
+              "host": [
+                "slopsquat-api.tryouraitools.com"
+              ],
+              "path": [
+                "mcp"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. AI Agent SecOps & Prompt Cache FinOps MCP",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://secops-api.tryouraitools.com/health?utm_source=postman",
+              "host": [
+                "secops-api.tryouraitools.com"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET OpenAPI Specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://secops-api.tryouraitools.com/openapi.json",
+              "host": [
+                "secops-api.tryouraitools.com"
+              ],
+              "path": [
+                "openapi.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET MCP Discovery (/.well-known/mcp.json)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://secops-api.tryouraitools.com/.well-known/mcp.json",
+              "host": [
+                "secops-api.tryouraitools.com"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST MCP JSON-RPC (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": {
+              "raw": "https://secops-api.tryouraitools.com/mcp?utm_source=postman",
+              "host": [
+                "secops-api.tryouraitools.com"
+              ],
+              "path": [
+                "mcp"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. US Regulatory Compliance MCP (IFTA 58, OSHA ITA, SSA EFW2)",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://us-compliance-api.tryouraitools.com/health?utm_source=postman",
+              "host": [
+                "us-compliance-api.tryouraitools.com"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET OpenAPI Specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://us-compliance-api.tryouraitools.com/openapi.json",
+              "host": [
+                "us-compliance-api.tryouraitools.com"
+              ],
+              "path": [
+                "openapi.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET MCP Discovery (/.well-known/mcp.json)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://us-compliance-api.tryouraitools.com/.well-known/mcp.json",
+              "host": [
+                "us-compliance-api.tryouraitools.com"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST MCP JSON-RPC (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": {
+              "raw": "https://us-compliance-api.tryouraitools.com/mcp?utm_source=postman",
+              "host": [
+                "us-compliance-api.tryouraitools.com"
+              ],
+              "path": [
+                "mcp"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. EU Trade Preflight MCP (XRechnung, EUDR GeoJSON, GS1 Battery DPP)",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://eu-trade-api.tryouraitools.com/health?utm_source=postman",
+              "host": [
+                "eu-trade-api.tryouraitools.com"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET OpenAPI Specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://eu-trade-api.tryouraitools.com/openapi.yaml",
+              "host": [
+                "eu-trade-api.tryouraitools.com"
+              ],
+              "path": [
+                "openapi.yaml"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET MCP Discovery (/.well-known/mcp.json)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://eu-trade-api.tryouraitools.com/.well-known/mcp.json",
+              "host": [
+                "eu-trade-api.tryouraitools.com"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST MCP JSON-RPC (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": {
+              "raw": "https://eu-trade-api.tryouraitools.com/mcp?utm_source=postman",
+              "host": [
+                "eu-trade-api.tryouraitools.com"
+              ],
+              "path": [
+                "mcp"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. B2B SaaS Pricing, Auto-Renewal & llms.txt Feed API",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://pricing-api.tryouraitools.com/health?utm_source=postman",
+              "host": [
+                "pricing-api.tryouraitools.com"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET OpenAPI Specification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://pricing-api.tryouraitools.com/openapi.json",
+              "host": [
+                "pricing-api.tryouraitools.com"
+              ],
+              "path": [
+                "openapi.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET MCP Discovery (/.well-known/mcp.json)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://pricing-api.tryouraitools.com/.well-known/mcp.json",
+              "host": [
+                "pricing-api.tryouraitools.com"
+              ],
+              "path": [
+                ".well-known",
+                "mcp.json"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST MCP JSON-RPC (tools/list)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": {
+              "raw": "https://pricing-api.tryouraitools.com/mcp?utm_source=postman",
+              "host": [
+                "pricing-api.tryouraitools.com"
+              ],
+              "path": [
+                "mcp"
+              ],
+              "query": [
+                {
+                  "key": "utm_source",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
