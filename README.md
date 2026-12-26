@@ -78,3 +78,6 @@ MIT (see [LICENSE](./LICENSE)).
 ## Free Import-Ready n8n Workflow Blueprint (EXP-001)
 - **Free 12-Node Shopify Webhook -> EN 16931 / XRechnung 3.0 n8n JSON Blueprint (Public Gist)**: https://gist.github.com/xiaomo945/c142fb701cf01828996fc5e1ed103a1c
 - **Full 10-Blueprint Enterprise n8n Compliance & Ops Pack (DK16, $49 One-Time ZIP)**: [Instant Creem Checkout](https://www.creem.io/product/prod_47cytc2hCWUxMnOO0W0FTF) | [Instant ZIP Claim Portal](https://tryouraitools.com/kit/?product=dk16)
+
+## 2027 EU CBAM & Poland KSeF 2.0 FA(3) Quick Reference
+- Free Public Checklists: [EU CBAM Omnibus 2025/2083 Checklist (DP-28)](https://gist.github.com/xiaomo945/094320967eaabfdd92a32836b2f0f43e) · [Poland KSeF 2.0 FA(3) XML Pre-Flight (DP-29)](https://gist.github.com/xiaomo945/5dee964217baed5efc403edf9e991e7b) · [Download Top 14 Free PDF Bundle](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top14-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 26 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
