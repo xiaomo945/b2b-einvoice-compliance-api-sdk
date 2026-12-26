@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Germany 2027 XRechnung 3.0 &amp; Peppol EN 16931 XML Validation Fix Guide</title>
+<meta name="description" content="Fix KoSIT Schematron BR-DE-15, BR-DE-21, and BR-CO-25 errors in UBL 2.1 and CII XML before Germany's Jan 1, 2027 B2B e-invoicing mandate.">
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:2rem auto;padding:0 1.25rem;line-height:1.65;color:#111}code,pre{background:#f4f4f6;padding:.15rem .35rem;border-radius:4px}pre{padding:1rem;overflow-x:auto}a{color:#0b57d0}</style>
+</head>
+<body>
+<h1>Germany 2027 XRechnung 3.0 &amp; Peppol EN 16931 XML Validation Fix Guide</h1>
+<p>Open-source documentation companion for <code>xiaomo945/b2b-einvoice-compliance-api-sdk</code>. Validate UBL 2.1 and CII electronic invoices against KoSIT XRechnung 3.0.2 and Peppol BIS Billing 3.0 before Germany's Jan 1, 2027 section 14 UStG B2B mandate.</p>
+<h2>Common KoSIT Validation Errors</h2>
+<ul>
+  <li><strong>BR-DE-21</strong>: Update legacy <code>xrechnung_2.3</code> CustomizationID URN to <code>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</code>.</li>
+  <li><strong>BR-DE-15</strong>: Always include a non-empty <code>cbc:BuyerReference</code> (BT-10) such as PO number or Leitweg-ID.</li>
+  <li><strong>BR-DE-2 / BR-DE-5 / BR-CO-25</strong>: Include Seller Contact Name, Telephone, ElectronicMail, and DueDate or PaymentTerms note.</li>
+</ul>
+<h2>Free Zero-Upload Browser Validators &amp; Empirical Audits</h2>
+<ul>
+  <li><a href="https://tryouraitools.com/tools/peppol-en16931-xml-validator/">Free Browser-Side Peppol EN 16931 &amp; XRechnung 3.0 XML Validator (Zero Upload)</a></li>
+  <li><a href="https://tryouraitools.com/guides/peppol-en16931/xrechnung-br-de-15-bt-10-validation-errors-fix-2027/">Complete BR-DE-15 &amp; BT-10 Validation Error Fix Guide</a></li>
+  <li><a href="https://tryouraitools.com/research/de-ustg-einvoice-xrechnung-audit-2027/">2027 Germany section 14 UStG XRechnung &amp; OpenPeppol Audit Report</a></li>
+  <li><a href="https://einvoice-api.tryouraitools.com/docs">Live Stateless E-Invoice Validation OpenAPI &amp; MCP Docs</a></li>
+  <li><a href="https://tryouraitools.com/tools/shopify-vat-pdf-invoice-generator/">Zero-Upload Shopify EU VAT Reverse-Charge PDF Invoice Generator</a></li>
+  <li><a href="https://tryouraitools.com/kit/">TryOurAITools Compliance &amp; Engineering Kits</a></li>
+</ul>
+</body>
+</html>
