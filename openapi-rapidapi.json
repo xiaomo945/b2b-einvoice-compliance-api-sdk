@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://b2b-einvoice-compliance-api.f76560453.workers.dev",
+      "url": "https://einvoice-api.tryouraitools.com",
       "description": "Global Cloudflare Edge Production Gateway"
     }
   ],

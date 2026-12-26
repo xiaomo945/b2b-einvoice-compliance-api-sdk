@@ -16,15 +16,15 @@
 
 Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
 
-- **Live Base URL**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev`
-- **OpenAPI 3.1 Spec**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev/openapi.json`
+- **Live Base URL**: `https://einvoice-api.tryouraitools.com`
+- **OpenAPI 3.1 Spec**: `https://einvoice-api.tryouraitools.com/openapi.json`
 - **RapidAPI Ready OpenAPI 3.0.3 Spec**: [`openapi-rapidapi.json`](./openapi-rapidapi.json)
-- **Streamable-HTTP MCP Endpoint**: `https://b2b-einvoice-compliance-api.f76560453.workers.dev/mcp`
+- **Streamable-HTTP MCP Endpoint**: `https://einvoice-api.tryouraitools.com/mcp`
 - **Free Sandbox**: **20 calls/day per IP** with zero signup or API key required.
 
 ## 3-Line Quickstart (Node.js)
 ```js
-const res = await fetch('https://b2b-einvoice-compliance-api.f76560453.workers.dev/v1/validate/peppol-en16931', {
+const res = await fetch('https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931', {
   method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ invoiceXml: myUblXml }),
 });
@@ -37,7 +37,7 @@ See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node
 {
   "mcpServers": {
     "b2b-einvoice-compliance": {
-      "url": "https://b2b-einvoice-compliance-api.f76560453.workers.dev/mcp",
+      "url": "https://einvoice-api.tryouraitools.com/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_CREEM_LICENSE_KEY"
       }

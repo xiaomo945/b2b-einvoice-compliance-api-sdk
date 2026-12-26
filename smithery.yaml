@@ -3,7 +3,7 @@
 runtime: "http"
 startCommand:
   type: "http"
-  url: "https://b2b-einvoice-compliance-api.f76560453.workers.dev/mcp"
+  url: "https://einvoice-api.tryouraitools.com/mcp"
   configSchema:
     type: "object"
     properties:

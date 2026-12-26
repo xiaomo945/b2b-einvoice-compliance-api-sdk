@@ -7,7 +7,7 @@
       "typeVersion": 4,
       "parameters": {
         "method": "POST",
-        "url": "https://b2b-einvoice-compliance-api.f76560453.workers.dev/v1/validate/peppol-en16931",
+        "url": "https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const API_BASE = process.env.EINVOICE_API_BASE || 'https://b2b-einvoice-compliance-api.f76560453.workers.dev';
+const API_BASE = process.env.EINVOICE_API_BASE || 'https://einvoice-api.tryouraitools.com';
 const mode = (process.env.INPUT_VALIDATOR || process.argv[2] || 'peppol-en16931').trim().toLowerCase();
 const filePath = (process.env.INPUT_FILE_PATH || process.argv[3] || '').trim();
 const targetUrl = (process.env.INPUT_TARGET_URL || '').trim();
@@ -65,7 +65,7 @@ console.log('');
 console.log('------------------------------------------------------------------');
 console.log('Need 10,000 to 250,000 CI validations/mo? (Starter $49/mo | Growth $149/mo | Scale $299/mo, Cancel Anytime)');
 console.log('  Direct Creem Checkout : https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2');
-console.log('  Instant Key Activation: https://b2b-einvoice-compliance-api.f76560453.workers.dev/claim');
+console.log('  Instant Key Activation: https://einvoice-api.tryouraitools.com/claim');
 console.log('------------------------------------------------------------------');
 
 if (res.status === 429 || res.status === 401 || res.status >= 500) {
