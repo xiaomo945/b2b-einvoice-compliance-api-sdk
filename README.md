@@ -81,3 +81,4 @@ MIT (see [LICENSE](./LICENSE)).
 
 ## 2027 EU CBAM & Poland KSeF 2.0 FA(3) Quick Reference
 - Free Public Checklists: [EU CBAM Omnibus 2025/2083 Checklist (DP-28)](https://gist.github.com/xiaomo945/094320967eaabfdd92a32836b2f0f43e) · [Poland KSeF 2.0 FA(3) XML Pre-Flight (DP-29)](https://gist.github.com/xiaomo945/5dee964217baed5efc403edf9e991e7b) · [Download Top 14 Free PDF Bundle](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top14-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 26 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
+- **2027 EN 16931 Invoice Rounding Empirical Study (n=150 Templates)**: [Read Full Canonical Audit Report](https://tryouraitools.com/research/en16931-invoice-templates-rounding-audit-2027/) | [Open MIT Dataset](https://github.com/xiaomo945/en16931-invoice-templates-dataset-2027)
