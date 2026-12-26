@@ -417,12 +417,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://eu-trade-api.tryouraitools.com/openapi.yaml",
+              "raw": "https://eu-trade-api.tryouraitools.com/openapi.json",
               "host": [
                 "eu-trade-api.tryouraitools.com"
               ],
               "path": [
-                "openapi.yaml"
+                "openapi.json"
               ]
             }
           }
