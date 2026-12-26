@@ -1,5 +1,7 @@
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
+> **Jan 1, 2027 Germany E-Rechnung Mandate (6 Days Left)**: Test `taxesIncluded` rounding, `BR-CO-09 FC`, `BR-DE-6`, & XRechnung 3.0 XML free locally at [`einvoice-api.tryouraitools.com/de-erechnung-2027`](https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=github&utm_campaign=n30_sprint) or unlock the 3-tier `#242` compliance vaults at [`tryouraitools.com/kit`](https://tryouraitools.com/kit/?utm_source=github&utm_campaign=n30_sprint).
+
 > **Free Sample ($0+ PWYW) + $9 1-Click Starter Pack**: Grab the free [$0+ Freelance Billing & Scope Shield Notion OS (Gumroad)](https://9062378722276.gumroad.com/l/2027-freelance-billing-scope-shield-notion-os?utm_source=github_readme) or unlock the full [$9 Founder Quick-Start Compliance Starter Pack (Creem)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github_readme).
 
 > **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Run a zero-upload browser XML check at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
