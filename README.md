@@ -2,17 +2,11 @@
 
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
-> **Jan 1, 2027 Germany E-Rechnung Mandate (6 Days Left)**: Test `taxesIncluded` rounding, `BR-CO-09 FC`, `BR-DE-6`, & XRechnung 3.0 XML free locally at [`einvoice-api.tryouraitools.com/de-erechnung-2027`](https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=github&utm_campaign=n30_sprint) or unlock the 3-tier `#242` compliance vaults at [`tryouraitools.com/kit`](https://tryouraitools.com/kit/?utm_source=github&utm_campaign=n30_sprint).
-
-> **Free Sample ($0+ PWYW) + $9 1-Click Starter Pack**: Grab the free [$0+ Freelance Billing & Scope Shield Notion OS (Gumroad)](https://9062378722276.gumroad.com/l/2027-freelance-billing-scope-shield-notion-os?utm_source=github_readme) or unlock the full [$9 Founder Quick-Start Compliance Starter Pack (Creem)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github_readme).
-
-> **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Run a zero-upload browser XML check at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
-
-> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
+Check an invoice before importing it into a billing workflow. Run the example below with synthetic XML to see which fields are missing. The free sandbox allows 20 requests per IP per day without a key.
 
 <!-- TOP_CHECKOUT_BAR_V1 -->
 > **Try Live in 3 Seconds (Zero Login):** `curl -sS https://einvoice-api.tryouraitools.com/health` | [Developer Portal & OpenAPI 3.1](https://einvoice-api.tryouraitools.com/claim?utm_source=github&utm_medium=readme_top&utm_campaign=b2b-einvoice-compliance-api-sdk)
-> **1-Click Production Keys (Instant Creem Checkout):** [**$9 Starter Pass**](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL) | [**$49/mo Starter (10k req/mo)**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$499/yr Agency Pro (250k req/mo + All Vaults)**](https://www.creem.io/product/prod_2F40OK7wnPEyt60UpleMal)
+> **1-Click Production Keys (Instant Creem Checkout):** [**$9 Starter Pass**](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL) | [**$49/mo Starter (10k req/mo)**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**Agency Pro pricing and billing terms**](https://www.creem.io/product/prod_2F40OK7wnPEyt60UpleMal)
 <!-- /TOP_CHECKOUT_BAR_V1 -->
 
 
@@ -24,14 +18,22 @@ Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Pe
 - **Streamable-HTTP MCP Endpoint**: `https://einvoice-api.tryouraitools.com/mcp`
 - **Free Sandbox**: **20 calls/day per IP** with zero signup or API key required.
 
-## 3-Line Quickstart (Node.js)
+## Test an incomplete invoice with Node.js
+
+Save this example as `check.mjs` and run `node check.mjs` using Node.js 22 or newer. It sends a deliberately empty invoice to the hosted API.
+
 ```js
 const res = await fetch('https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931', {
-  method: 'POST', headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ invoiceXml: myUblXml }),
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ invoiceXml: '<Invoice></Invoice>' }),
 });
-console.log(res.status, await res.json()); // 200 valid, or 422 with exact EN 16931 citations
+const result = await res.json();
+console.log(res.status, result.valid, result.findings?.map(f => f.code));
 ```
+
+Expect HTTP **422**, `false` and a list of findings including `BT24_MISSING_EN16931_PROFILE`. This means validation ran and found a missing profile identifier. Next, try a synthetic invoice with that field populated and compare the findings. Treat these checks as a preflight before submitting to your receiver.
+
 See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node-quickstart.mjs), [`examples/python_quickstart.py`](./examples/python_quickstart.py), and [`examples/n8n-http-node.json`](./examples/n8n-http-node.json).
 
 ## Connect as a Streamable-HTTP MCP Server (Cursor / Claude / Windsurf)
@@ -58,12 +60,12 @@ See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node
 | `POST /v1/validate/sec-gpc` | `sec-gpc-validate` | W3C `Sec-GPC: 1`, `/.well-known/gpc.json`, CCPA/CPRA tracking cookies and ad scripts |
 | `GET /v1/usage/summary` | n/a | Live monthly call receipt and remaining quota |
 
-## Direct Production Pricing (Save 25% vs Marketplace Fees)
+## Production plans
 All production plans use a single **Creem Native License Key** in `Authorization: Bearer <KEY>` (monthly or annual recurring, cancel anytime):
 - **Starter** (10,000 req/mo): [**$49/mo**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$490/yr**](https://www.creem.io/product/prod_49ywFKDi6qNR4VvaUTR2BC)
 - **Growth** (50,000 req/mo): [**$149/mo**](https://www.creem.io/product/prod_7GgDyip2sgbDJyNP35v0IC) | [**$1,490/yr**](https://www.creem.io/product/prod_28VsUxVYtlvp6GPHqdhlh1)
 - **Scale** (250,000 req/mo): [**$299/mo**](https://www.creem.io/product/prod_4cZ7pAYpdhO8ObDwcl2tT0) | [**$2,990/yr**](https://www.creem.io/product/prod_36MgEuLeoVKk2zvk5K9Nk1)
-- **Agency Pro All-Access ($499/mo)**: automatically unlocks Scale (250,000 req/mo) across all hosted gateways.
+- **Agency Pro**. [Check the current price, billing interval and included access before purchase](https://www.creem.io/product/prod_2F40OK7wnPEyt60UpleMal).
 
 ## RapidAPI Sandbox Import
 Import [`openapi-rapidapi.json`](./openapi-rapidapi.json) directly into RapidAPI Studio to test the Free Sandbox interactively, then switch to a direct Creem License Key in production to avoid 25% marketplace surcharges.
@@ -85,3 +87,13 @@ MIT (see [LICENSE](./LICENSE)).
 - Free Public Checklists: [EU CBAM Omnibus 2025/2083 Checklist (DP-28)](https://gist.github.com/xiaomo945/094320967eaabfdd92a32836b2f0f43e) · [Poland KSeF 2.0 FA(3) XML Pre-Flight (DP-29)](https://gist.github.com/xiaomo945/5dee964217baed5efc403edf9e991e7b) · [Download Top 14 Free PDF Bundle](https://github.com/xiaomo945/us-compliance-validator-mcp/releases/download/v2027.1-free-compliance-bundle/Top14-Free-2027-Compliance-CheatSheets-PDF-Bundle.zip) · [All 26 Free Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
 - **2027 EN 16931 Invoice Rounding Empirical Study (n=150 Templates)**: [Read Full Canonical Audit Report](https://tryouraitools.com/research/en16931-invoice-templates-rounding-audit-2027/) | [Open MIT Dataset](https://github.com/xiaomo945/en16931-invoice-templates-dataset-2027)
 - **Offline Compliance Kit (Gumroad Mirror)**: [DP-20 German XRechnung 3.0 & ZUGFeRD XML Kit ($39/$129)](https://9062378722276.gumroad.com/l/2027-german-xrechnung-zugferd-xml-kit?utm_source=github_readme)
+
+## Related resources
+
+> **Germany E-Rechnung test resources**: Test `taxesIncluded` rounding, `BR-CO-09 FC`, `BR-DE-6`, & XRechnung 3.0 XML free locally at [`einvoice-api.tryouraitools.com/de-erechnung-2027`](https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=github&utm_campaign=n30_sprint) or unlock the 3-tier `#242` compliance vaults at [`tryouraitools.com/kit`](https://tryouraitools.com/kit/?utm_source=github&utm_campaign=n30_sprint).
+
+> **Free Sample ($0+ PWYW) + $9 1-Click Starter Pack**: Grab the free [$0+ Freelance Billing & Scope Shield Notion OS (Gumroad)](https://9062378722276.gumroad.com/l/2027-freelance-billing-scope-shield-notion-os?utm_source=github_readme) or unlock the full [$9 Founder Quick-Start Compliance Starter Pack (Creem)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github_readme).
+
+> **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Run a zero-upload browser XML check at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
+
+> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
