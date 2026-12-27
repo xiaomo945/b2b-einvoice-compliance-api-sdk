@@ -3,7 +3,7 @@
   "info": {
     "title": "B2B E-Invoice & Compliance Validation API (Peppol EN 16931, EU CBAM, NACHA ACH, Sec-GPC)",
     "version": "1.0.0",
-    "description": "Deterministic zero-PII compliance validation API for Peppol BIS 3.0 / XRechnung 3.0 EN 16931 XML, EU CBAM Regulation (EU) 2026/1740 XML, 94-byte fixed-width NACHA ACH files, and W3C Sec-GPC privacy headers. Free Sandbox includes 20 calls/day without signup. For high-volume production plans (10k to 250k req/mo) with 25% lower cost than marketplace fees, get a direct Creem License Key at https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2."
+    "description": "Deterministic hosted compliance validation API for Peppol BIS 3.0 / XRechnung 3.0 EN 16931 XML, EU CBAM Regulation (EU) 2026/1740 XML, 94-byte fixed-width NACHA ACH files, and W3C Sec-GPC privacy headers. Free Sandbox includes 2 calls/day/IP without signup. For high-volume production plans (10k to 250k req/mo) with 25% lower cost than marketplace fees, get a direct Creem License Key at https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2."
   },
   "servers": [
     {
@@ -16,7 +16,7 @@
       "CreemLicenseBearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Optional for Free Sandbox (20 calls/day/IP). Required for Starter/Growth/Scale production quotas."
+        "description": "Optional for Free Sandbox (2 calls/day/IP). Required for Starter/Growth/Scale production quotas."
       }
     }
   },
@@ -102,7 +102,7 @@
       "post": {
         "operationId": "validateNachaAch",
         "summary": "Validate 94-Byte Fixed-Width NACHA ACH File",
-        "description": "Verifies exact 94-character ASCII record width, ABA Mod-10 routing checksums, blocking factor of 10, and Type 9 file control totals with zero PII retention.",
+        "description": "Verifies exact 94-character ASCII record width, ABA Mod-10 routing checksums, blocking factor of 10, and Type 9 file control totals.",
         "requestBody": {
           "required": true,
           "content": {

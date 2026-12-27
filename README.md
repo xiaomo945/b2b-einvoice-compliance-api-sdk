@@ -2,52 +2,40 @@
 
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
-> **Jan 1, 2027 Germany E-Rechnung Mandate (6 Days Left)**: Test `taxesIncluded` rounding, `BR-CO-09 FC`, `BR-DE-6`, & XRechnung 3.0 XML free locally at [`einvoice-api.tryouraitools.com/de-erechnung-2027`](https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=github&utm_campaign=n30_sprint) or unlock the 3-tier `#242` compliance vaults at [`tryouraitools.com/kit`](https://tryouraitools.com/kit/?utm_source=github&utm_campaign=n30_sprint).
+Try a deliberately incomplete, fictional invoice before integrating a billing system. The expected response is HTTP 422 with validation findings. A successful check only covers the implemented rules and does not certify an invoice.
 
-> **Free Sample ($0+ PWYW) + $9 1-Click Starter Pack**: Grab the free [$0+ Freelance Billing & Scope Shield Notion OS (Gumroad)](https://9062378722276.gumroad.com/l/2027-freelance-billing-scope-shield-notion-os?utm_source=github_readme) or unlock the full [$9 Founder Quick-Start Compliance Starter Pack (Creem)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github_readme).
+**Data boundary.** The SDK is MIT licensed. Its REST and MCP examples send inputs to a hosted service, which tracks quota usage. Platform log retention has not been verified. Use synthetic data only for evaluation.
 
-> **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Run a zero-upload browser XML check at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
+## First request
 
-> **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
+1. [Inspect the live sandbox limit](https://einvoice-api.tryouraitools.com/?format=json) under `freeSandbox.callsPerDayPerIp`. At review it was **2 calls per IP per day**. Shared networks may exhaust it sooner.
+2. Run one command from this repository with Node 18+ or Python 3. Both invoice examples use the same fixture, with no credentials or packages. Running both can consume the full daily allowance.
 
-<!-- TOP_CHECKOUT_BAR_V1 -->
-> **Try Live in 3 Seconds (Zero Login):** `curl -sS https://einvoice-api.tryouraitools.com/health` | [Developer Portal & OpenAPI 3.1](https://einvoice-api.tryouraitools.com/claim?utm_source=github&utm_medium=readme_top&utm_campaign=b2b-einvoice-compliance-api-sdk)
-> **1-Click Production Keys (Instant Creem Checkout):** [**$9 Starter Pass**](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL) | [**$49/mo Starter (10k req/mo)**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$499/yr Agency Pro (250k req/mo + All Vaults)**](https://www.creem.io/product/prod_2F40OK7wnPEyt60UpleMal)
-<!-- /TOP_CHECKOUT_BAR_V1 -->
-
-
-Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
-
-- **Live Base URL**: `https://einvoice-api.tryouraitools.com`
-- **OpenAPI 3.1 Spec**: `https://einvoice-api.tryouraitools.com/openapi.json`
-- **RapidAPI Ready OpenAPI 3.0.3 Spec**: [`openapi-rapidapi.json`](./openapi-rapidapi.json)
-- **Streamable-HTTP MCP Endpoint**: `https://einvoice-api.tryouraitools.com/mcp`
-- **Free Sandbox**: **20 calls/day per IP** with zero signup or API key required.
-
-## 3-Line Quickstart (Node.js)
-```js
-const res = await fetch('https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931', {
-  method: 'POST', headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ invoiceXml: myUblXml }),
-});
-console.log(res.status, await res.json()); // 200 valid, or 422 with exact EN 16931 citations
+```sh
+node examples/node-quickstart.mjs
+# alternatively
+python examples/python_quickstart.py
 ```
-See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node-quickstart.mjs), [`examples/python_quickstart.py`](./examples/python_quickstart.py), and [`examples/n8n-http-node.json`](./examples/n8n-http-node.json).
+
+3. Look for 422 and inspect the rule IDs. HTTP 200 means the submitted data passed the checks. HTTP 400 means malformed input. For 402 or 429, check the allowance before retrying. The sandbox may omit paid repair artifacts.
+
+[Service health](https://einvoice-api.tryouraitools.com/health) · [OpenAPI](https://einvoice-api.tryouraitools.com/openapi.json) · [Developer portal](https://einvoice-api.tryouraitools.com/) · [Import an n8n request](examples/n8n-http-node.json)
+
+Need a short evaluation after the sandbox? [Review the $9 Starter Pass](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL) and verify the term and limits at checkout. [Claim an existing purchase](https://einvoice-api.tryouraitools.com/claim).
+
+The [separate CBAM example](examples/python_cbam.py) uses the hosted service and reads CREEM_LICENSE_KEY if set. This is a separate request.
 
 ## Connect as a Streamable-HTTP MCP Server (Cursor / Claude / Windsurf)
 ```json
 {
   "mcpServers": {
     "b2b-einvoice-compliance": {
-      "url": "https://einvoice-api.tryouraitools.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_CREEM_LICENSE_KEY"
-      }
+      "url": "https://einvoice-api.tryouraitools.com/mcp"
     }
   }
 }
 ```
-*(Omit `headers` to test immediately with the Free 20 calls/day Sandbox.)*
+For paid requests configure the bearer token in your client’s secret manager. Do not commit it.
 
 ## Supported Endpoints & Tools
 | REST Endpoint | MCP Tool | Deterministic Rules Checked |
@@ -58,18 +46,16 @@ See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node
 | `POST /v1/validate/sec-gpc` | `sec-gpc-validate` | W3C `Sec-GPC: 1`, `/.well-known/gpc.json`, CCPA/CPRA tracking cookies and ad scripts |
 | `GET /v1/usage/summary` | n/a | Live monthly call receipt and remaining quota |
 
-## Direct Production Pricing (Save 25% vs Marketplace Fees)
-All production plans use a single **Creem Native License Key** in `Authorization: Bearer <KEY>` (monthly or annual recurring, cancel anytime):
-- **Starter** (10,000 req/mo): [**$49/mo**](https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2) | [**$490/yr**](https://www.creem.io/product/prod_49ywFKDi6qNR4VvaUTR2BC)
-- **Growth** (50,000 req/mo): [**$149/mo**](https://www.creem.io/product/prod_7GgDyip2sgbDJyNP35v0IC) | [**$1,490/yr**](https://www.creem.io/product/prod_28VsUxVYtlvp6GPHqdhlh1)
-- **Scale** (250,000 req/mo): [**$299/mo**](https://www.creem.io/product/prod_4cZ7pAYpdhO8ObDwcl2tT0) | [**$2,990/yr**](https://www.creem.io/product/prod_36MgEuLeoVKk2zvk5K9Nk1)
-- **Agency Pro All-Access ($499/mo)**: automatically unlocks Scale (250,000 req/mo) across all hosted gateways.
+## Production access
+
+Check the [developer portal](https://einvoice-api.tryouraitools.com/) and verify price, renewal interval, included endpoints and quota before purchase. If the terms differ, request clarification before paying. A fixed-term pass and a recurring subscription have different terms.
 
 ## RapidAPI Sandbox Import
-Import [`openapi-rapidapi.json`](./openapi-rapidapi.json) directly into RapidAPI Studio to test the Free Sandbox interactively, then switch to a direct Creem License Key in production to avoid 25% marketplace surcharges.
+
+Import [the OpenAPI definition](openapi-rapidapi.json) into your client. Check the selected provider’s limits and pricing separately.
 
 ## License
-MIT (see [LICENSE](./LICENSE)).
+MIT for this SDK (see [LICENSE](./LICENSE)). Hosted service access is separate.
 
 ## Open Research Dataset (Study #07 - Dec 2026)
 - **2027 EU E-Invoice & Peppol Readiness Benchmark (n = 100 EU B2B, SaaS & E-Commerce Companies)**: 57.0% hold a verified OpenPeppol Directory record, yet 84.0% omit public EN 16931 / XRechnung / Factur-X / Peppol documentation (6.1x readiness gap between France 76.2% and Italy/Poland/Spain 12.5%).

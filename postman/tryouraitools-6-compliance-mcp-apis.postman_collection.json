@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a1b2c3d4-2027-4e11-9b01-tryouraitools01",
     "name": "TryOurAITools 2027 Compliance & MCP Security APIs (6 Official Gateways)",
-    "description": "Runnable Postman Collection for all 6 stateless, zero-PII Cloudflare Workers REST & Streamable-HTTP MCP gateways: EU E-Invoice (XRechnung 3.0 / Peppol EN 16931 / CBAM), AI Slopsquat & OSV CVE Guard, Agent SecOps & Prompt Cache FinOps, US IFTA/OSHA/W-2, EU Trade Preflight (EUDR/Battery DPP), and SaaS Pricing Feed. Zero-upload browser tools & $9 Pro Pass: https://tryouraitools.com/kit/?utm_source=postman",
+    "description": "Runnable Postman Collection for all 6 hosted Cloudflare Workers REST & Streamable-HTTP MCP gateways: EU E-Invoice (XRechnung 3.0 / Peppol EN 16931 / CBAM), AI Slopsquat & OSV CVE Guard, Agent SecOps & Prompt Cache FinOps, US IFTA/OSHA/W-2, EU Trade Preflight (EUDR/Battery DPP), and SaaS Pricing Feed. Zero-upload browser tools & $9 Pro Pass: https://tryouraitools.com/kit/?utm_source=postman",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

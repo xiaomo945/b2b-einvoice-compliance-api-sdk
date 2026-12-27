@@ -22,7 +22,7 @@ inputs:
     required: false
     default: 'true'
   creem-license-key:
-    description: 'Optional Creem API/License Key (leave empty for free 20 calls/day sandbox)'
+    description: 'Optional Creem API/License Key (leave empty for free 2 calls/day/IP sandbox)'
     required: false
     default: ''
 outputs:
