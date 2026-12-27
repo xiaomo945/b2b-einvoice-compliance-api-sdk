@@ -48,6 +48,10 @@ For paid requests configure the bearer token in your client’s secret manager. 
 
 ## Production access
 
+**Agency Pro is $499 per year.** Its e-invoice gateway maps to Scale with 250,000 calls per month. The other four gateways have their own limits. Unlimited seats do not mean unlimited API calls. See [agency plans and gateway activation](https://tryouraitools.com/kit/).
+
+Already purchased Agency Pro? Open the [e-invoice claim page](https://einvoice-api.tryouraitools.com/claim) and enter your checkout ID there. Use the corresponding claim page for each additional gateway. Never paste a checkout ID or license key into a public issue.
+
 Check the [developer portal](https://einvoice-api.tryouraitools.com/) and verify price, renewal interval, included endpoints and quota before purchase. If the terms differ, request clarification before paying. A fixed-term pass and a recurring subscription have different terms.
 
 ## RapidAPI Sandbox Import
