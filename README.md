@@ -10,7 +10,17 @@ Check an invoice before importing it into a billing workflow. Run the example be
 <!-- /TOP_CHECKOUT_BAR_V1 -->
 
 
-Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
+## Before sending a file
+
+Use synthetic examples only. The MIT license covers the client SDK. The hosted server implementation is not in this repository. REST and MCP send your payload to the service for processing. Do not include real banking, personal or customer information.
+
+The validator code reviewed processes documents in memory without writing their contents to application storage or logs. It stores a hashed IP identifier for free quota accounting (48-hour expiry) and paid usage counters and statistics (40-day expiry after each write). License, billing and paywall records are separate. Hosting diagnostics and tracing are enabled. Their exact fields and retention periods have not been verified.
+
+See the [website terms](https://tryouraitools.com/terms) and [privacy policy](https://tryouraitools.com/privacy). They do not fully specify API retention. No zero-retention guarantee is made.
+
+## Supported checks
+
+Hosted validation API on Cloudflare Workers for **Peppol BIS 3.0 / EN 16931 / German XRechnung 3.0**, **EU CBAM XML (Reg 2026/1740)**, **94-Byte NACHA ACH**, and **W3C Sec-GPC: 1** privacy headers.
 
 - **Live Base URL**: `https://einvoice-api.tryouraitools.com`
 - **OpenAPI 3.1 Spec**: `https://einvoice-api.tryouraitools.com/openapi.json`
@@ -90,10 +100,10 @@ MIT (see [LICENSE](./LICENSE)).
 
 ## Related resources
 
-> **Germany E-Rechnung test resources**: Test `taxesIncluded` rounding, `BR-CO-09 FC`, `BR-DE-6`, & XRechnung 3.0 XML free locally at [`einvoice-api.tryouraitools.com/de-erechnung-2027`](https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=github&utm_campaign=n30_sprint) or unlock the 3-tier `#242` compliance vaults at [`tryouraitools.com/kit`](https://tryouraitools.com/kit/?utm_source=github&utm_campaign=n30_sprint).
+> **Germany E-Rechnung test resources**: Test `taxesIncluded` rounding, `BR-CO-09 FC`, `BR-DE-6`, & XRechnung 3.0 XML using synthetic examples at [`einvoice-api.tryouraitools.com/de-erechnung-2027`](https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=github&utm_campaign=n30_sprint) or unlock the 3-tier `#242` compliance vaults at [`tryouraitools.com/kit`](https://tryouraitools.com/kit/?utm_source=github&utm_campaign=n30_sprint).
 
 > **Free Sample ($0+ PWYW) + $9 1-Click Starter Pack**: Grab the free [$0+ Freelance Billing & Scope Shield Notion OS (Gumroad)](https://9062378722276.gumroad.com/l/2027-freelance-billing-scope-shield-notion-os?utm_source=github_readme) or unlock the full [$9 Founder Quick-Start Compliance Starter Pack (Creem)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github_readme).
 
-> **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Run a zero-upload browser XML check at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
+> **2027 Germany E-Rechnung & XRechnung 3.0 Preflight**: Review the XML checker at [tryouraitools.com/tools/peppol-en16931-xml-validator](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=exp1) or grab the full toolkit at [tryouraitools.com/kit](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
 
 > **Founder Quick-Start Compliance Starter Pack ($9 on Gumroad)**: Prefer 1-click templates, checklists, and pre-built audit sheets? Grab the [$9 Starter Pack on Gumroad](https://9062378722276.gumroad.com/l/2027-founder-quickstart-compliance-starter-pack) or explore zero-upload tools at [TryOurAITools](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=exp1).
