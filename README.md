@@ -2,7 +2,7 @@
 
 # B2B E-Invoice & Compliance Validation API SDK (REST + Streamable-HTTP MCP)
 
-Check an invoice before importing it into a billing workflow. Run the example below with synthetic XML to see which fields are missing. The free sandbox allows 20 requests per IP per day without a key.
+Check an invoice before importing it into a billing workflow. Run the example below with synthetic XML to see which fields are missing. The free sandbox allows 2 requests per IP per day without a key.
 
 <!-- TOP_CHECKOUT_BAR_V1 -->
 > **Try Live in 3 Seconds (Zero Login):** `curl -sS https://einvoice-api.tryouraitools.com/health` | [Developer Portal & OpenAPI 3.1](https://einvoice-api.tryouraitools.com/claim?utm_source=github&utm_medium=readme_top&utm_campaign=b2b-einvoice-compliance-api-sdk)
@@ -16,7 +16,7 @@ Deterministic, zero-PII compliance validation API on Cloudflare Workers for **Pe
 - **OpenAPI 3.1 Spec**: `https://einvoice-api.tryouraitools.com/openapi.json`
 - **RapidAPI Ready OpenAPI 3.0.3 Spec**: [`openapi-rapidapi.json`](./openapi-rapidapi.json)
 - **Streamable-HTTP MCP Endpoint**: `https://einvoice-api.tryouraitools.com/mcp`
-- **Free Sandbox**: **20 calls/day per IP** with zero signup or API key required.
+- **Free Sandbox**: **2 calls/day per IP** with zero signup or API key required.
 
 ## Test an incomplete invoice with Node.js
 
@@ -49,7 +49,7 @@ See full copy-paste examples in [`examples/node-quickstart.mjs`](./examples/node
   }
 }
 ```
-*(Omit `headers` to test immediately with the Free 20 calls/day Sandbox.)*
+*(Omit `headers` to test immediately with the free sandbox with 2 calls per IP per day.)*
 
 ## Supported Endpoints & Tools
 | REST Endpoint | MCP Tool | Deterministic Rules Checked |
